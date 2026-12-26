@@ -6,8 +6,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#17191E",
- "theme_color": "#17191E",
+ "background_color": "#F0F0F0",
+ "theme_color": "#EDEDEE",
  "categories": [
   "productivity"
  ],
