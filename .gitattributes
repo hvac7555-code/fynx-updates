@@ -2,3 +2,4 @@
 *.apk binary
 *.fynxup binary
 *.json -text
+docs/** -text
