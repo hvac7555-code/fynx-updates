@@ -1,0 +1,4 @@
+*.exe binary
+*.apk binary
+*.fynxup binary
+*.json -text
