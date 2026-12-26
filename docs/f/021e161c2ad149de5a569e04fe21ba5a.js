@@ -55,7 +55,9 @@ window.FynxWeb = (() => {
     for (const f of all) if (!await c.match(base + 'f/' + f[0])) need.push(f)
     const total = need.reduce((a, f) => a + f[1], 0) || 1
     let got = 0
-    const one = async ([name, size]) => {
+    const mine = new Map() // what each file has added to the count, taken back when it is asked for again
+    const one = async f => {
+      const [name, size] = f
       const r = await fetch(base + 'f/' + name, { cache: 'no-store' })
       if (!r.ok) throw new Error('HTTP ' + r.status)
       const b = new Uint8Array(size), rd = r.body.getReader()
@@ -64,13 +66,22 @@ window.FynxWeb = (() => {
         const { value, done } = await rd.read()
         if (done) break
         if (at + value.length > size) throw new Error('damaged: ' + name)
-        b.set(value, at); at += value.length; got += value.length; progress(got / total, total)
+        b.set(value, at); at += value.length; got += value.length; mine.set(f, at); progress(got / total, total)
       }
       const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('')
       if (at !== size || !name.startsWith(h.slice(0, 32))) throw new Error('damaged: ' + name)
       await c.put(base + 'f/' + name, new Response(b))
     }
-    await Promise.all([0, 1, 2, 3].map(async () => { while (need.length) await one(need.shift()) }))
+    const sure = async f => { // a busy or guarded network may turn one file away for a moment
+      for (let n = 0; ; n++) {
+        try { return await one(f) } catch (e) {
+          got -= mine.get(f) || 0; mine.set(f, 0)
+          if (n === 5 || e.name === 'QuotaExceededError') throw e
+          await new Promise(k => setTimeout(k, 700 * 2 ** n))
+        }
+      }
+    }
+    await Promise.all([0, 1, 2, 3].map(async () => { while (need.length) await sure(need.shift()) }))
   }
   /** Removes files that no kept version uses. */
   async function tidy() {
