@@ -1,6 +1,6 @@
 /* Answers for the program from this computer, so it opens without the internet. Works only for pages under its own folder. */
 const scope = new URL(self.registration.scope), TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', wasm: 'application/wasm', json: 'application/json', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2', zip: 'application/zip', png: 'image/png' }
-const CSP = "default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; frame-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'"
+const CSP = "default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://raw.githubusercontent.com; frame-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'"
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()))
 

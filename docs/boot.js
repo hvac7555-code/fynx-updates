@@ -2,6 +2,7 @@
    Program files: Cache Storage, named by their content. Documents and settings: IndexedDB. Nothing here sends anything out. */
 window.FynxWeb = (() => {
   const base = new URL('./', document.currentScript.src).href
+  const second = 'https://raw.githubusercontent.com/hvac7555-code/fynx-updates/main/docs/' // the publisher's other address, with the same files
   let dbp
   const db = () => dbp ||= new Promise((ok, no) => {
     const r = indexedDB.open('fynx', 1)
@@ -45,9 +46,17 @@ window.FynxWeb = (() => {
   // ---------------------------------------------------------------- the program
   const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false }
   async function latest() {
-    const r = await fetch(base + 'version.json', { cache: 'no-store' })
-    if (!r.ok) throw new Error('HTTP ' + r.status)
-    return r.json()
+    let why
+    for (const at of [base, second]) { // a guarded network may answer with a page of its own in place of the list
+      try {
+        const r = await fetch(at + 'version.json', { cache: 'no-store' })
+        if (!r.ok) throw new Error('HTTP ' + r.status)
+        const m = await r.json()
+        if (!m.version || !m.files) throw new Error('no list')
+        return m
+      } catch (e) { why ||= e }
+    }
+    throw why
   }
   /** Fetches what is not here yet and checks every file before keeping it. */
   async function load(m, progress = () => { }) {
@@ -56,9 +65,9 @@ window.FynxWeb = (() => {
     const total = need.reduce((a, f) => a + f[1], 0) || 1
     let got = 0
     const mine = new Map() // what each file has added to the count, taken back when it is asked for again
-    const one = async f => {
+    const one = async (f, at0) => {
       const [name, size] = f
-      const r = await fetch(base + 'f/' + name, { cache: 'no-store' })
+      const r = await fetch(at0 + 'f/' + name, { cache: 'no-store' })
       if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { wait: r.status === 403 || r.status === 429 ? Math.min(60, +r.headers.get('retry-after') || 30) * 1000 : 0 })
       const b = new Uint8Array(size), rd = r.body.getReader()
       let at = 0
@@ -74,7 +83,7 @@ window.FynxWeb = (() => {
     }
     const sure = async f => { // a busy or guarded network may turn one file away for a moment
       for (let n = 0; ; n++) {
-        try { return await one(f) } catch (e) {
+        try { return await one(f, n % 2 ? second : base) } catch (e) {
           got -= mine.get(f) || 0; mine.set(f, 0)
           if (n === 6 || e.name === 'QuotaExceededError') throw e
           await new Promise(k => setTimeout(k, e.wait && n > 2 ? e.wait : 700 * 2 ** n)) // the site may ask for a pause
