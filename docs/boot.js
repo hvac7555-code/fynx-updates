@@ -59,7 +59,7 @@ window.FynxWeb = (() => {
     const one = async f => {
       const [name, size] = f
       const r = await fetch(base + 'f/' + name, { cache: 'no-store' })
-      if (!r.ok) throw new Error('HTTP ' + r.status)
+      if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { wait: r.status === 403 || r.status === 429 ? Math.min(60, +r.headers.get('retry-after') || 30) * 1000 : 0 })
       const b = new Uint8Array(size), rd = r.body.getReader()
       let at = 0
       for (; ;) {
@@ -76,8 +76,8 @@ window.FynxWeb = (() => {
       for (let n = 0; ; n++) {
         try { return await one(f) } catch (e) {
           got -= mine.get(f) || 0; mine.set(f, 0)
-          if (n === 5 || e.name === 'QuotaExceededError') throw e
-          await new Promise(k => setTimeout(k, 700 * 2 ** n))
+          if (n === 6 || e.name === 'QuotaExceededError') throw e
+          await new Promise(k => setTimeout(k, e.wait && n > 2 ? e.wait : 700 * 2 ** n)) // the site may ask for a pause
         }
       }
     }
