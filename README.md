@@ -4,8 +4,8 @@ Professional Document & PDF Suite. Create. Edit. Convert. Master.
 
 | | Download | SHA-256 |
 |---|---|---|
-| Windows 10 and 11 (64-bit) | [FYNX-Setup-1.13.2.exe](https://github.com/hvac7555-code/fynx-updates/raw/main/installers/FYNX-Setup-1.13.2.exe) | `f504f82915974c1b1386e9d5fad3ba7389ab2789bfbe1ca026619f3cf846c44c` |
-| Android 8 or newer | [FYNX-1.13.2.apk](https://github.com/hvac7555-code/fynx-updates/raw/main/installers/FYNX-1.13.2.apk) | `e68debc07666e785b5e53b290c37014c229498573a1ecdf1725e98bbd84c7892` |
+| Windows 10 and 11 (64-bit) | [FYNX-Setup-1.14.0.exe](https://github.com/hvac7555-code/fynx-updates/raw/main/installers/FYNX-Setup-1.14.0.exe) | `933882d7eef1a907ef5bbd86032204d6640846c172e3c5d8f6eac8dd27c8ecd6` |
+| Android 8 or newer | [FYNX-1.14.0.apk](https://github.com/hvac7555-code/fynx-updates/raw/main/installers/FYNX-1.14.0.apk) | `e80366dbf0aa643e4b5481d11643e1d6d9851530543b69df2359589cd0166581` |
 
 **In the browser, without an installer:** open <https://fynx-app-ten.vercel.app/> in Chrome or Edge and choose the install icon in the address bar. The first visit downloads about 75 MB, then it works offline. Documents stay inside that browser on that computer, so clearing its site data deletes them: download a backup from Settings. Word, Excel and PowerPoint files cannot be turned into PDF there, and FYNX AI is not included. On a company computer, follow the company's rules: if the address or installing is blocked, ask the IT department.
 
@@ -15,8 +15,8 @@ The installers have no paid certificate. On Windows choose More info, then Run a
 
 ## التحميل
 
-- [ويندوز 10 و11 (64 بت)](https://github.com/hvac7555-code/fynx-updates/raw/main/installers/FYNX-Setup-1.13.2.exe)
-- [أندرويد 8 أو أحدث](https://github.com/hvac7555-code/fynx-updates/raw/main/installers/FYNX-1.13.2.apk)
+- [ويندوز 10 و11 (64 بت)](https://github.com/hvac7555-code/fynx-updates/raw/main/installers/FYNX-Setup-1.14.0.exe)
+- [أندرويد 8 أو أحدث](https://github.com/hvac7555-code/fynx-updates/raw/main/installers/FYNX-1.14.0.apk)
 
 **من المتصفح بلا ملف تثبيت:** افتح <https://fynx-app-ten.vercel.app/> في Chrome أو Edge ثم اختر أيقونة التثبيت في شريط العنوان. تنزّل الزيارة الأولى نحو 75 م.ب، وبعدها يعمل بلا إنترنت. تبقى المستندات داخل هذا المتصفح على الجهاز نفسه، ومسح بيانات الموقع يحذفها، لذلك نزّل نسخة احتياطية من الإعدادات. لا تحوّل هذه النسخة ملفات وورد وإكسل وباوربوينت إلى PDF، ولا تتضمن FYNX AI. على كمبيوتر الشركة التزم بسياستها: إذا كان العنوان أو التثبيت محجوباً فاطلب الإذن من قسم تقنية المعلومات.
 
